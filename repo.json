@@ -4,21 +4,21 @@
  "icon": "icon.png",
  "packages": [
   {
-   "id": "com.corpsezhao.ninebotprobe",
-   "name": "九号换装 · 探测",
-   "version": "0.2",
+   "id": "com.corpsezhao.ninebotprobe2",
+   "name": "九号换装 · 探测2",
+   "version": "1.0",
    "author": "Corpse-zhao",
    "section": "Tools",
    "app": "cn.ninebot.segway",
-   "description": "只读探测九号出行车辆/背景图片视图，过滤系统快照噪声",
+   "description": "新版探测：只读识别九号出行车辆/背景图视图，日志前缀 [P2]",
    "prefs": [
     {
      "kind": "note",
-     "title": "先点 jinsb 右上角「注入」选择九号出行，再打开九号出行进入车辆/背景页；把日志里的 [NinebotProbe] 行发给作者"
+     "title": "这是新版探测2。安装后点右上角「注入」选九号出行，再打开九号出行到换装页；把 [P2] 开头的日志发给作者"
     }
    ],
-   "file": "packages/com.corpsezhao.ninebotprobe-0.2.json",
-   "sha256": "6c4299c64af21c9e16f3fc4b9f5e5afaff6ad20af9c87e0f1e170013ddb56a13"
+   "file": "packages/com.corpsezhao.ninebotprobe2-1.0.json",
+   "sha256": "9fe81039f6a6a05c018983fdd6c06c25a3b680210366fc1b2dbd25ed45b94e7a"
   }
  ]
 }
