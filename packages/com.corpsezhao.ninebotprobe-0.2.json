@@ -1,0 +1,16 @@
+{
+ "id": "com.corpsezhao.ninebotprobe",
+ "name": "九号换装 · 探测",
+ "version": "0.2",
+ "author": "Corpse-zhao",
+ "section": "Tools",
+ "app": "cn.ninebot.segway",
+ "description": "只读探测九号出行车辆/背景图片视图，过滤系统快照噪声",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "先点 jinsb 右上角「注入」选择九号出行，再打开九号出行进入车辆/背景页；把日志里的 [NinebotProbe] 行发给作者"
+  }
+ ],
+ "script": "// 九号换装探测 0.2 - 只读，过滤 SpringBoard 多任务快照噪声\nlog(\"[NinebotProbe] v0.2 started \" + JSON.stringify(device));\n\ntry {\n  var bd = cls(\"NSBundle\").mainBundle().bundleIdentifier();\n  log(\"[NinebotProbe] mainBundle=\" + bd);\n} catch (e) { log(\"[NinebotProbe] bundle err \" + e); }\n\ntry {\n  var fm = cls(\"NSFileManager\").defaultManager();\n  var urls = fm.URLsForDirectory_inDomains_(9, 1);\n  if (urls && urls.length) {\n    var docs = urls[0].path();\n    log(\"[NinebotProbe] Documents=\" + docs);\n    try {\n      var skinDir = docs + \"/NinebotSkin\";\n      var files = fm.contentsOfDirectoryAtPath_error_(skinDir, null);\n      log(\"[NinebotProbe] NinebotSkin=\" + JSON.stringify(files));\n    } catch (e2) { log(\"[NinebotProbe] NinebotSkin=none\"); }\n  }\n} catch (e) { log(\"[NinebotProbe] documents err \" + e); }\n\nvar seen = {};\nfunction chain(v) {\n  var out = [], cur = v, n = 0;\n  try {\n    while (cur && n++ < 8) {\n      out.push(String(cur.call(\"class\")));\n      cur = cur.superview();\n    }\n  } catch (e) {}\n  return out.join(\" < \");\n}\nfunction isNoise(c) {\n  return /BSUI|Switcher|Snapshot|MilkyWay|Backdrop|Wallpaper/.test(c);\n}\nfunction report(tag, v, im) {\n  try {\n    if (!im) return;\n    var s = im.size(), w = Math.round(s[0]), h = Math.round(s[1]);\n    if (w < 80 || h < 80) return;\n    var c = chain(v);\n    if (isNoise(c)) return;\n    var key = tag + \"|\" + w + \"x\" + h + \"|\" + c;\n    if (seen[key]) return;\n    seen[key] = 1;\n    log(\"[NinebotProbe] \" + tag + \" img=\" + w + \"x\" + h +\n        \" frame=\" + JSON.stringify(v.frame()) + \" chain=\" + c);\n  } catch (e) {}\n}\n\nvar ok = hook(\"UIImageView\", \"setImage:\", function (self, orig, im) {\n  var ret = orig(im);\n  report(\"setImage\", self, im);\n  return ret;\n});\nlog(\"[NinebotProbe] hook UIImageView setImage: -> \" + ok);\n\nvar ticks = 0;\nevery(4, function () {\n  ticks++;\n  var arr = views(\"UIImageView\");\n  if (ticks === 1 || ticks % 5 === 0) log(\"[NinebotProbe] scan count=\" + (arr ? arr.length : 0));\n  if (!arr) return;\n  for (var i = 0; i < arr.length; i++) report(\"scan\", arr[i], arr[i].image());\n});\n"
+}
