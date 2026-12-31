@@ -1,0 +1,23 @@
+{
+ "name": "板栗仁 · jinsb 源",
+ "description": "九号出行换装脚本（jinsb 专用，非 Cydia/Sileo 源）",
+ "icon": "icon.png",
+ "packages": [
+  {
+   "id": "com.corpsezhao.ninebotprobe",
+   "name": "九号换装 · 探测",
+   "version": "0.1",
+   "author": "Corpse-zhao",
+   "section": "Tools",
+   "description": "只读探测九号出行界面图片视图，输出日志用于编写换装脚本",
+   "prefs": [
+    {
+     "kind": "note",
+     "title": "打开九号出行后，把 jinsb 日志里的 [NinebotProbe] 行发给作者"
+    }
+   ],
+   "file": "packages/com.corpsezhao.ninebotprobe-0.1.json",
+   "sha256": "7ab3c6cdf7be21b29951e862cfb35e19f5228b411c56e72865cca2eb25f70670"
+  }
+ ]
+}
