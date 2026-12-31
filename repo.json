@@ -6,19 +6,19 @@
   {
    "id": "com.corpsezhao.ninebotprobe",
    "name": "九号换装 · 探测",
-   "version": "0.1",
+   "version": "0.2",
    "author": "Corpse-zhao",
    "section": "Tools",
    "app": "cn.ninebot.segway",
-   "description": "只读探测九号出行界面图片视图，输出日志用于编写换装脚本",
+   "description": "只读探测九号出行车辆/背景图片视图，过滤系统快照噪声",
    "prefs": [
     {
      "kind": "note",
-     "title": "打开九号出行后，把 jinsb 日志里的 [NinebotProbe] 行发给作者"
+     "title": "先点 jinsb 右上角「注入」选择九号出行，再打开九号出行进入车辆/背景页；把日志里的 [NinebotProbe] 行发给作者"
     }
    ],
-   "file": "packages/com.corpsezhao.ninebotprobe-0.1.json",
-   "sha256": "d8c8c67e287abfb543b128a9a8820257d6d9ce196df9335967335af064420d65"
+   "file": "packages/com.corpsezhao.ninebotprobe-0.2.json",
+   "sha256": "6c4299c64af21c9e16f3fc4b9f5e5afaff6ad20af9c87e0f1e170013ddb56a13"
   }
  ]
 }
