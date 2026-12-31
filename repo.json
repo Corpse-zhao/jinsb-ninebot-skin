@@ -9,6 +9,7 @@
    "version": "0.1",
    "author": "Corpse-zhao",
    "section": "Tools",
+   "app": "cn.ninebot.segway",
    "description": "只读探测九号出行界面图片视图，输出日志用于编写换装脚本",
    "prefs": [
     {
